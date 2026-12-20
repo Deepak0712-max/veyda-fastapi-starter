@@ -1,12 +1,17 @@
 
 from fastapi import FastAPI
 from datetime import datetime, timezone
+from app.routers.tasks import router as tasks_router
+
 
 app = FastAPI(
     title="VEYDA FastAPI Starter Kit",
     description="Open-source FastAPI backend starter kit",
     version="0.1.0"
 )
+
+# Register the Tasks router after creating the app
+app.include_router(tasks_router)
 
 
 @app.get("/")
@@ -16,6 +21,7 @@ def home():
         "status": "running",
         "version": "0.1.0"
     }
+
 
 
 @app.get("/health")
